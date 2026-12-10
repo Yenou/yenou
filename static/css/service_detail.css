@@ -1,0 +1,698 @@
+/* =====================================================
+   YENOU - PAGES DÉTAIL DES SERVICES
+   Chargé après service.css (réutilise .svc-wrap, .svc-btn,
+   .svc-kicker, .svc-h2, .svc-cta, .svc-reveal...)
+===================================================== */
+
+:root {
+    --sd-dark-1: #09090a;
+    --sd-dark-2: #17130d;
+}
+
+
+/* ---------------------------------------------------
+   HERO
+--------------------------------------------------- */
+
+.sd-hero {
+    position: relative;
+
+    overflow: hidden;
+
+    color: white;
+
+    background:
+        radial-gradient(ellipse 50% 90% at 82% 40%, rgba(233, 161, 57, 0.16), transparent 70%),
+        var(--sd-dark-1);
+}
+
+.sd-hero-inner {
+    position: relative;
+    z-index: 2;
+
+    padding-top: clamp(40px, 4.5vw, 72px);
+    padding-bottom: clamp(48px, 5.5vw, 92px);
+    padding-left: clamp(20px, 7vw, 140px);
+}
+
+.sd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: clamp(20px, 2.4vw, 34px);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #cfcfd4;
+
+    transition: var(--transition);
+}
+
+.sd-back .svc-ic {
+    width: 16px;
+    height: 16px;
+}
+
+.sd-back:hover {
+    color: var(--orange);
+}
+
+.sd-hero .svc-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: clamp(11px, 0.8vw, 14px);
+    letter-spacing: 0.14em;
+
+    color: var(--orange);
+}
+
+.sd-hero .svc-kicker::before {
+    content: "";
+
+    width: clamp(24px, 3vw, 52px);
+    height: 1.5px;
+
+    background: var(--orange);
+}
+
+.sd-hero h1 {
+    max-width: 880px;
+
+    margin: 16px 0 18px;
+
+    font-size: clamp(32px, 3.6vw, 64px);
+    font-weight: 700;
+
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.sd-hero h1 span {
+    color: var(--orange);
+}
+
+.sd-lead {
+    max-width: 640px;
+
+    margin-bottom: 28px;
+
+    font-size: clamp(15px, 1.15vw, 20px);
+    line-height: 1.65;
+
+    color: #e0e0e4;
+}
+
+.sd-chips {
+    list-style: none;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: clamp(24px, 2.6vw, 38px);
+}
+
+.sd-chips li {
+    padding: 7px 16px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #f0f0f2;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(233, 161, 57, 0.35);
+    border-radius: 999px;
+}
+
+/* grosse icône + anneaux à droite */
+
+.sd-hero-ico {
+    position: absolute;
+
+    right: clamp(40px, 12vw, 240px);
+    top: 50%;
+
+    z-index: 1;
+
+    width: clamp(120px, 12vw, 220px);
+    height: clamp(120px, 12vw, 220px);
+
+    display: grid;
+    place-items: center;
+
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(233, 161, 57, 0.35);
+    border-radius: 28%;
+
+    background: rgba(233, 161, 57, 0.08);
+
+    animation: sd-float 6s ease-in-out infinite;
+}
+
+.sd-hero-ico .svc-ic {
+    width: 46%;
+    height: 46%;
+
+    stroke: var(--orange);
+    stroke-width: 1.3;
+}
+
+@keyframes sd-float {
+    0%, 100% { transform: translateY(-50%); }
+    50%      { transform: translateY(calc(-50% - 12px)); }
+}
+
+.sd-rings {
+    position: absolute;
+
+    right: clamp(-200px, -8vw, -60px);
+    top: 50%;
+
+    width: clamp(380px, 46vw, 820px);
+    aspect-ratio: 1;
+
+    transform: translateY(-50%);
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(circle,
+            transparent 0 46px,
+            rgba(233, 161, 57, 0.20) 47px 48px);
+
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 72%);
+            mask-image: radial-gradient(circle, #000 25%, transparent 72%);
+
+    animation: sd-breathe 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes sd-breathe {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50%      { transform: translateY(-50%) scale(1.06); }
+}
+
+
+/* ---------------------------------------------------
+   SECTIONS « titre + texte à gauche / cartes à droite »
+--------------------------------------------------- */
+
+.sd-block {
+    position: relative;
+
+    padding: clamp(54px, 6vw, 96px) 0;
+
+    color: white;
+
+    background:
+        radial-gradient(ellipse 70% 95% at 52% 45%, rgba(233, 161, 57, 0.15), transparent 72%),
+        linear-gradient(100deg, #09090a 0%, #17130d 50%, #09090a 100%);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sd-block.is-flip {
+    background:
+        radial-gradient(ellipse 70% 95% at 48% 45%, rgba(233, 161, 57, 0.15), transparent 72%),
+        linear-gradient(260deg, #09090a 0%, #17130d 50%, #09090a 100%);
+}
+
+.sd-block-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+
+    gap: clamp(32px, 4.5vw, 84px);
+
+    align-items: start;
+
+    padding-left: clamp(20px, 7vw, 140px);
+    padding-right: clamp(20px, 7vw, 140px);
+}
+
+.sd-block.is-flip .sd-copy {
+    order: 2;
+}
+
+.sd-kicker {
+    margin-bottom: 14px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+
+    color: white;
+}
+
+.sd-copy h2 {
+    margin-bottom: 22px;
+
+    font-size: clamp(32px, 3.6vw, 62px);
+    font-weight: 700;
+
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.sd-copy h2 span {
+    display: block;
+
+    color: var(--orange);
+}
+
+.sd-text {
+    max-width: 580px;
+
+    font-size: clamp(15px, 1.15vw, 19px);
+    line-height: 1.7;
+
+    color: #e6e6e9;
+}
+
+
+/* Cartes blanches numérotées */
+
+.sd-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(14px, 1.3vw, 22px);
+}
+
+.sd-card {
+    position: relative;
+
+    min-height: 200px;
+
+    padding: clamp(22px, 2vw, 32px);
+
+    background: white;
+
+    border-radius: 14px;
+
+    border-bottom: 3px solid transparent;
+
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.sd-card:hover {
+    transform: translateY(-5px);
+
+    border-bottom-color: var(--orange);
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.sd-card b {
+    display: block;
+
+    font-family: "JetBrains Mono", "Space Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+    margin-bottom: 8px;
+
+    font-size: clamp(30px, 2.6vw, 44px);
+    font-weight: 700;
+
+    line-height: 1;
+    letter-spacing: -0.02em;
+
+    color: var(--orange);
+}
+
+.sd-card h3 {
+    margin-bottom: 8px;
+
+    font-size: clamp(15px, 1.15vw, 18px);
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: var(--black);
+}
+
+.sd-card p {
+    font-size: clamp(13.5px, 0.98vw, 15px);
+    line-height: 1.6;
+
+    color: var(--svc-muted);
+}
+
+/* le dernier bloc impair d'une grille ne reste pas orphelin */
+.sd-cards .sd-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+
+/* Petites animations (SVG) */
+
+.sd-visual {
+    width: 100%;
+    max-width: 440px;
+
+    margin-top: clamp(26px, 3vw, 46px);
+}
+
+.sd-visual svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+}
+
+.sd-visual .lines path,
+.sd-visual .pulse,
+.sd-visual .ring {
+    fill: none;
+    stroke: rgba(233, 161, 57, 0.45);
+    stroke-width: 1.4;
+}
+
+.sd-visual .node circle {
+    fill: rgba(233, 161, 57, 0.14);
+    stroke: var(--orange);
+    stroke-width: 1.6;
+}
+
+.sd-visual .node text {
+    font-size: 9px;
+    font-weight: 700;
+    text-anchor: middle;
+
+    fill: white;
+}
+
+.sd-visual .n-core circle {
+    fill: rgba(233, 161, 57, 0.28);
+
+    animation: sd-glow 2.8s ease-in-out infinite;
+}
+
+.sd-visual .n-core text {
+    font-size: 10px;
+}
+
+.sd-visual .n-leaf circle {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(233, 161, 57, 0.55);
+}
+
+.sd-visual .n-leaf text {
+    font-size: 8px;
+
+    fill: #f1d6a6;
+}
+
+.sd-visual .dot {
+    fill: #ffd08a;
+}
+
+@keyframes sd-glow {
+    0%, 100% { stroke-opacity: 1;   filter: drop-shadow(0 0 0 rgba(233, 161, 57, 0)); }
+    50%      { stroke-opacity: 0.6; filter: drop-shadow(0 0 8px rgba(233, 161, 57, 0.7)); }
+}
+
+/* cloud */
+.sd-visual .cloud {
+    fill: rgba(233, 161, 57, 0.16);
+    stroke: var(--orange);
+    stroke-width: 1.6;
+
+    animation: sd-bob 4s ease-in-out infinite;
+}
+
+.sd-visual .stack rect {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(233, 161, 57, 0.6);
+    stroke-width: 1.4;
+}
+
+.sd-visual .stack circle {
+    fill: var(--orange);
+
+    animation: sd-blink 1.8s ease-in-out infinite;
+}
+
+.sd-visual .stack circle:nth-of-type(2) { animation-delay: .4s; }
+.sd-visual .stack circle:nth-of-type(3) { animation-delay: .8s; }
+
+@keyframes sd-bob {
+    0%, 100% { transform: translate(-4px, 8px); }
+    50%      { transform: translate(-4px, 2px); }
+}
+
+@keyframes sd-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.25; }
+}
+
+/* backup / supervision */
+.sd-visual .pulse {
+    stroke: var(--orange);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter: drop-shadow(0 0 6px rgba(233, 161, 57, 0.6));
+}
+
+/* shield */
+.sd-visual .ring {
+    transform-origin: 200px 110px;
+
+    stroke-dasharray: 3 9;
+
+    animation: sd-spin 40s linear infinite;
+}
+
+.sd-visual .ring.r2 {
+    animation-direction: reverse;
+    animation-duration: 28s;
+}
+
+@keyframes sd-spin {
+    to { transform: rotate(360deg); }
+}
+
+.sd-visual .shield {
+    fill: rgba(233, 161, 57, 0.14);
+    stroke: var(--orange);
+    stroke-width: 2;
+    stroke-linejoin: round;
+
+    animation: sd-glow 3s ease-in-out infinite;
+}
+
+.sd-visual .check {
+    fill: none;
+    stroke: white;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* apps */
+.sd-visual .win rect:first-child,
+.sd-visual .win > path {
+    fill: rgba(255, 255, 255, 0.03);
+    stroke: rgba(233, 161, 57, 0.55);
+    stroke-width: 1.4;
+}
+
+.sd-visual .win circle {
+    fill: var(--orange);
+}
+
+.sd-visual .win .b {
+    fill: rgba(233, 161, 57, 0.18);
+    stroke: rgba(233, 161, 57, 0.7);
+    stroke-width: 1.2;
+
+    animation: sd-blink 3.6s ease-in-out infinite;
+}
+
+.sd-visual .win .b2 { animation-delay: 1.2s; }
+.sd-visual .win .b3 { animation-delay: 2.4s; }
+
+
+/* ---------------------------------------------------
+   AUTRES SERVICES
+--------------------------------------------------- */
+
+.sd-others {
+    background: #fafafa;
+}
+
+.sd-others-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-top: 28px;
+}
+
+.sd-other {
+    display: flex;
+    flex-direction: column;
+
+    padding: 26px 24px;
+
+    background: white;
+
+    border: 1px solid #ececee;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+
+    transition: var(--transition);
+}
+
+.sd-other:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(233, 161, 57, 0.6);
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.09);
+}
+
+.sd-other-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 14px;
+
+    color: var(--orange-dark);
+
+    background: var(--orange-light);
+
+    border-radius: 14px;
+}
+
+.sd-other-ico .svc-ic {
+    width: 26px;
+    height: 26px;
+}
+
+.sd-other h3 {
+    margin-bottom: 6px;
+
+    font-size: 19px;
+    font-weight: 600;
+
+    color: var(--black);
+}
+
+.sd-other p {
+    margin-bottom: 16px;
+
+    font-size: 14px;
+    line-height: 1.55;
+
+    color: var(--svc-soft);
+}
+
+.sd-other-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: auto;
+
+    font-size: 13.5px;
+    font-weight: 600;
+
+    color: var(--orange-dark);
+}
+
+.sd-other-go .svc-ic {
+    width: 16px;
+    height: 16px;
+
+    transition: transform .3s ease;
+}
+
+.sd-other:hover .sd-other-go .svc-ic {
+    transform: translateX(5px);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#sd-details {
+    scroll-margin-top: calc(var(--nav-h, 80px) + 10px);
+}
+
+
+/* ---------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------- */
+
+@media (max-width: 1100px) {
+
+    .sd-block-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .sd-block.is-flip .sd-copy {
+        order: 0;
+    }
+
+    .sd-hero-ico {
+        display: none;
+    }
+
+    .sd-rings {
+        opacity: 0.55;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sd-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .sd-card {
+        min-height: 0;
+    }
+
+    .sd-others-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sd-hero-inner,
+    .sd-block-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sd-hero-ico,
+    .sd-rings,
+    .sd-visual * {
+        animation: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+}
